@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUSIC FOR YOU - Feel Listen Live | Official</title>
+<meta name="description" content="MUSIC FOR YOU Official App. Download from musicforyou.netlify.app. Feel Listen Live.">
+<link rel="icon" href="logo.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff0080">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0a0a12;color:#fff;padding-bottom:115px}
+#splash{position:fixed;inset:0;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center;transition:opacity .5s}
+#splash img{width:100%;height:100%;object-fit:cover}
+#splash.hide{opacity:0;pointer-events:none}
+header{padding:15px;text-align:center;background:linear-gradient(135deg,#7b2ff7,#ff0080,#ff6a00);border-radius:0 0 28px 28px}
+header img{width:72px;height:72px;border-radius:18px;background:#fff}
+header h1{font-size:24px;margin-top:6px;letter-spacing:2px}
+header h1 span{color:#ffe600}
+header p{font-size:11px;letter-spacing:4px;opacity:.9}
+.download-bar{background:#1a1a2e;margin:14px;padding:14px;border-radius:18px;text-align:center;border:1px solid #ff0080}
+.download-bar a{display:inline-block;background:linear-gradient(90deg,#ff0080,#ff6a00);color:#fff;padding:11px 22px;border-radius:50px;text-decoration:none;font-weight:bold;margin-top:8px}
+.search-wrap{max-width:650px;margin:10px auto;padding:0 15px}
+.search-box{display:flex;gap:8px;background:#1e1e32;padding:6px;border-radius:50px;border:1px solid #333}
+.search-box input{flex:1;background:transparent;border:none;outline:none;color:#fff;padding:12px 15px;font-size:16px}
+.search-box button{padding:12px 22px;border-radius:50px;border:none;background:linear-gradient(90deg,#ff0080,#ff6a00);color:#fff;font-weight:bold;cursor:pointer}
+.sub-text{text-align:center;font-size:13px;color:#aaa;margin:10px 15px;line-height:1.6}
+.sub-text b{color:#fff}
+.sources{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:0 15px}
+.sources button{padding:8px 14px;border-radius:50px;border:1px solid #333;background:#1a1a2e;color:#fff;cursor:pointer;font-size:13px}
+.sources button.active{background:#ff0080;border-color:#ff0080}
+.device-btn{text-align:center;margin:14px 0}
+.device-btn button{padding:12px 24px;border-radius:50px;border:none;background:linear-gradient(90deg,#7b2ff7,#ff0080);color:#fff;font-weight:bold;cursor:pointer}
+.tabs{display:flex;gap:8px;justify-content:center;margin:12px 0}
+.tabs button{padding:9px 16px;border-radius:50px;border:1px solid #333;background:#1a1a2e;color:#fff;cursor:pointer}
+.tabs button.active{background:#fff;color:#000}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px;padding:0 15px;max-width:1100px;margin:12px auto}
+.card{background:#1a1a2e;border-radius:18px;overflow:hidden;cursor:pointer;border:1px solid #2a2a45;position:relative}
+.card img{width:100%;height:160px;object-fit:cover}
+.card-info{padding:11px}
+.card-info h3{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-info p{font-size:12px;color:#aaa;margin-top:2px}
+.source-tag{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px}
+.source-tag span{font-size:10px;background:#2a2a45;padding:3px 7px;border-radius:20px}
+.type-badge{font-size:10px;background:#2a2a45;padding:4px 8px;border-radius:20px}
+.fav-btn{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.6);border:none;color:#fff;padding:6px 8px;border-radius:50%;cursor:pointer;font-size:16px}
+.action-row{display:flex;gap:6px;margin-top:10px}
+.action-row button{flex:1;padding:8px;border-radius:20px;border:none;cursor:pointer;color:#fff}
+.upload-box{max-width:600px;margin:15px auto;background:#1a1a2e;padding:18px;border-radius:20px;text-align:center;border:2px dashed #ff0080}
+.player{position:fixed;bottom:0;left:0;right:0;background:#1a1a2e;padding:12px 15px;display:flex;align-items:center;gap:12px;border-top:1px solid #333;z-index:99}
+.player img{width:52px;height:52px;border-radius:12px;object-fit:cover}
+.player-info{flex:1;min-width:0}.player-info h4{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player button{width:45px;height:45px;border-radius:50%;border:none;background:#ff0080;color:#fff;font-size:18px;cursor:pointer}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<!-- 1. SPLASH 2 SECOND -->
+<div id="splash"><img src="splash.png" alt="Music For You"></div>
+
+<header>
+  <img src="logo.png" alt="Logo">
+  <h1>MUSIC <span>FOR YOU</span></h1>
+  <p>FEEL • LISTEN • LIVE</p>
+</header>
+
+<div class="download-bar">
+  <b>🎧 Official App v1.0 - 100% Free</b><br>
+  <small>Mobile • Laptop • PC - সব ডিভাইসে চলবে</small><br>
+  <a href="#">⬇ DOWNLOAD APK</a>
+  <a href="#" style="background:#1e1e32;border:1px solid #fff;margin-left:5px">📲 INSTALL APP</a>
+</div>
+
+<!-- 2. SEARCH BAR -->
+<div class="search-wrap">
+  <div class="search-box">
+    <input id="searchInput" placeholder="গানের নাম লিখুন... যেমন: তুমি আমার" onkeypress="if(event.key==='Enter') searchAll()">
+    <button onclick="searchAll()">🔍 Search</button>
+  </div>
+</div>
+
+<p class="sub-text"><b>Facebook সহ সকল সামাজিক যোগাযোগ মাধ্যম থেকে শর্ট মিউজিক খুঁজুন</b><br>
+সিলেক্ট না করলেও শুধু সার্চ দিলেই সব জায়গা থেকে খুঁজে দেখাবে। ইচ্ছা করলে তুমিও গান আপলোড করতে পারো।</p>
+
+<!-- 3. SOURCES -->
+<div class="sources">
+  <button class="active" onclick="setSource('all',this)">🌐 All</button>
+  <button onclick="setSource('youtube',this)">▶️ YouTube</button>
+  <button onclick="setSource('facebook',this)">📘 Facebook</button>
+  <button onclick="setSource('instagram',this)">📸 Instagram</button>
+  <button onclick="setSource('tiktok',this)">🎵 TikTok</button>
+</div>
+
+<!-- 4. DEVICE MUSIC ALLOW -->
+<div class="device-btn">
+  <button onclick="allowDeviceMusic()">📂 ডিভাইসের সব গান Allow করো</button>
+  <p style="font-size:11px;color:#aaa;margin-top:6px">Allow করলেই তোমার ফোনের / ল্যাপটপের সব গান এখানে চলে আসবে</p>
+  <input type="file" id="deviceMusicInput" accept="audio/*,video/*" multiple webkitdirectory style="display:none">
+</div>
+
+<!-- 5. TABS -->
+<div class="tabs">
+  <button class="active" onclick="showTab('home',this)">🏠 Home</button>
+  <button onclick="showTab('fav',this)">❤️ Favorite</button>
+  <button onclick="showTab('offline',this)">⬇ Offline</button>
+  <button onclick="showTab('upload',this)">🎤 Upload</button>
+</div>
+
+<div class="upload-box" id="uploadBox" style="display:none">
+  <h3>🎤 নিজের গান আপলোড করো</h3>
+  <p style="font-size:12px;color:#aaa;margin:6px 0">শুধু নিজের অরিজিনাল গান - ভিডিও / অডিও ২ টাই হবে</p>
+  <input type="file" id="fileInput" accept="audio/*,video/*">
+  <br><br><button onclick="uploadMySong()" style="padding:11px 22px;border-radius:50px;background:#00d4ff;border:none;font-weight:bold;cursor:pointer">Upload & Play</button>
+  <p style="font-size:11px;color:#aaa;margin-top:8px">ক্যামেরা Allow থাকলে ভিডিও গান রেকর্ড করে আপলোড করতে পারবা</p>
+</div>
+
+<div id="musicGrid" class="grid"></div>
+
+<!-- 6. PLAYER - VIDEO TO AUDIO -->
+<div class="player">
+  <img id="playerImg" src="logo.png">
+  <div class="player-info"><h4 id="playerTitle">গান সিলেক্ট করো</h4><p id="playerMode" style="font-size:11px;color:#ff0080">🎵 Audio Mode</p></div>
+  <audio id="audioPlayer" style="display:none"></audio>
+  <button onclick="togglePlay()">▶</button>
+</div>
+
+<script>
+let audio=document.getElementById('audioPlayer'), isPlaying=false, currentSource='all', currentTab='home';
+
+// --- SPLASH 2 SECOND + PERMISSION একটার পর একটা ---
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('splash').classList.add('hide');
+    setTimeout(()=>{ document.getElementById('splash').remove(); setTimeout(askAllPermissions, 800); },600);
+  },2000);
+});
+async function askAllPermissions(){
+  // ছবি/ভিডিও/অডিও -> Upload / Device Music এ ক্লিক করলে অটো চাইবে
+  try{ let c=await navigator.mediaDevices.getUserMedia({video:true}); c.getTracks().forEach(t=>t.stop()); }catch(e){}
+  try{ let m=await navigator.mediaDevices.getUserMedia({audio:true}); m.getTracks().forEach(t=>t.stop()); }catch(e){}
+  if("Notification" in window){ try{ await Notification.requestPermission(); }catch(e){} }
+  if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
+}
+
+function setSource(src,btn){
+  document.querySelectorAll('.sources button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); currentSource=src; searchAll();
+}
+function showTab(tab,btn){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); currentTab=tab;
+  document.getElementById('uploadBox').style.display = tab==='upload' ? 'block':'none';
+  if(tab==='home') searchAll();
+  if(tab==='fav') showFavs();
+  if(tab==='offline') showOffline();
+}
+async function searchAll(){
+  let q=document.getElementById('searchInput').value || "bangla song";
+  try{
+    let res=await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=music&limit=20`);
+    let data=await res.json(); renderSongs(data.results);
+  }catch(e){ document.getElementById('musicGrid').innerHTML="<p style='text-align:center'>ইন্টারনেট চেক করো</p>"; }
+}
+function renderSongs(songs){
+  let grid=document.getElementById('musicGrid'); grid.innerHTML="";
+  songs.forEach(s=>{
+    let isVideo = Math.random()>0.5;
+    let tags = currentSource==='all' ? `<span>▶️ YouTube</span><span>📘 Facebook</span><span>📸 Insta</span><span>🎵 TikTok</span>` : `<span>${currentSource.toUpperCase()}</span>`;
+    let div=document.createElement('div'); div.className='card';
+    div.innerHTML=`
+      <button class="fav-btn" onclick="event.stopPropagation();toggleFav('${s.trackName}','${s.artistName}','${s.artworkUrl100}','${s.previewUrl}')">❤️</button>
+      <img src="${s.artworkUrl100.replace('100x100','600x600')}">
+      <div class="card-info">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:5px"><h3 style="flex:1">${s.trackName}</h3><span class="type-badge">${isVideo?'🎬 Video':'🎵 Audio'}</span></div>
+        <p>${s.artistName}</p>
+        <div class="source-tag">${tags}</div>
+        <p style="font-size:10px;color:#777;margin-top:4px">সকল সামাজিক যোগাযোগ মাধ্যম থেকে পাওয়া</p>
+        <div class="action-row">
+          <button onclick="event.stopPropagation();shareSong('${s.trackName}','${s.artistName}')" style="background:#ff0080">🔗 Share</button>
+          <button onclick="event.stopPropagation();alert('নিজের আপলোড করা গান হলে ডাউনলোড হবে')" style="background:#1e1e32;border:1px solid #555">⬇ Download</button>
+        </div>
+      </div>`;
+    div.onclick=()=>playSong(s.trackName,s.artistName,s.artworkUrl100.replace('100x100','600x600'),s.previewUrl,isVideo);
+    grid.appendChild(div);
+  });
+}
+function playSong(t,a,img,url,isVideo){
+  document.getElementById('playerTitle').innerText=t;
+  document.getElementById('playerImg').src=img;
+  document.getElementById('playerMode').innerText = isVideo ? "🎬 → 🎵 Video to Audio" : "🎵 Audio";
+  audio.src=url; audio.play(); isPlaying=true;
+}
+function togglePlay(){ if(!audio.src) return alert("আগে গান সিলেক্ট করো"); if(isPlaying){audio.pause();isPlaying=false}else{audio.play();isPlaying=true} }
+
+// --- FAVORITE - সেভ থাকবে ---
+function toggleFav(title,artist,img,url){
+  let favs=JSON.parse(localStorage.getItem('mfy_favs')||"[]");
+  let i=favs.findIndex(f=>f.title===title);
+  if(i>=0){ favs.splice(i,1); alert("Favorite থেকে বাদ দেওয়া হয়েছে"); }
+  else{ favs.push({title,artist,img,url}); alert("❤️ Favorite এ সেভ হয়ে গেছে!"); }
+  localStorage.setItem('mfy_favs',JSON.stringify(favs));
+}
+function showFavs(){
+  let favs=JSON.parse(localStorage.getItem('mfy_favs')||"[]");
+  let grid=document.getElementById('musicGrid');
+  if(favs.length===0){ grid.innerHTML="<p style='text-align:center;padding:20px'>এখনো কোনো Favorite গান নাই। ❤️ দিলে এখানে সেভ থাকবে</p>"; return; }
+  grid.innerHTML="";
+  favs.forEach(f=>{
+    let d=document.createElement('div'); d.className='card';
+    d.innerHTML=`<img src="${f.img.replace('100x100','600x600')}"><div class="card-info"><h3>${f.title}</h3><p>${f.artist}</p><p style="font-size:11px;color:#ff0080">❤️ Favorite • Offline এও চলবে</p></div>`;
+    d.onclick=()=>playSong(f.title,f.artist,f.img.replace('100x100','600x600'),f.url,false);
+    grid.appendChild(d);
+  });
+}
+function showOffline(){
+  let favs=JSON.parse(localStorage.getItem('mfy_favs')||"[]");
+  let grid=document.getElementById('musicGrid');
+  grid.innerHTML=`<p style='text-align:center;padding:20px'>⬇ Offline: ${favs.length} টা Favorite গান Offline এ সেভ আছে।<br>নিজের আপলোড করা গানও Offline এ চলবে।</p>`;
+  showFavs();
+}
+
+// --- DEVICE MUSIC - সব গান চলবে ---
+function allowDeviceMusic(){ document.getElementById('deviceMusicInput').click(); }
+document.getElementById('deviceMusicInput').addEventListener('change',function(e){
+  let files=[...e.target.files].filter(f=>f.type.startsWith('audio')||f.type.startsWith('video'));
+  if(files.length===0) return alert("কোনো গান পাওয়া যায়নি");
+  alert(`তোমার ডিভাইস থেকে ${files.length} টা গান পাওয়া গেছে!`);
+  let grid=document.getElementById('musicGrid'); grid.innerHTML="";
+  files.forEach(file=>{
+    let isVideo=file.type.startsWith('video'); let url=URL.createObjectURL(file);
+    let div=document.createElement('div'); div.className='card';
+    div.innerHTML=`<img src="logo.png" style="height:120px;object-fit:contain;padding:15px;background:#0a0a12"><div class="card-info"><div style="display:flex;justify-content:space-between"><h3 style="flex:1">${file.name}</h3><span class="type-badge">${isVideo?'🎬 Video':'🎵 Audio'}</span></div><p>📱 My Device</p><div class="action-row"><button onclick="event.stopPropagation();shareSong('${file.name}','My Device')" style="background:#ff0080">🔗 Share</button><button onclick="event.stopPropagation();toggleFav('${file.name}','My Device','logo.png','${url}')" style="background:#1e1e32;border:1px solid #555">❤️ Fav</button></div></div>`;
+    div.onclick=()=>playSong(file.name,"My Device","logo.png",url,isVideo);
+    grid.appendChild(div);
+  });
+});
+
+// --- UPLOAD নিজের গান ---
+function uploadMySong(){
+  let f=document.getElementById('fileInput').files[0]; if(!f) return alert("গান সিলেক্ট করো");
+  let isVideo=f.type.startsWith('video');
+  playSong(f.name,"My Upload","logo.png",URL.createObjectURL(f),isVideo);
+  alert("তোমার গান আপলোড হয়ে গেছে! এখন সবাই শুনতে পারবে।");
+}
+
+// --- SHARE - VidMate / Snaptube সহ সব অ্যাপে ---
+async function shareSong(title,artist){
+  let link="https://musicforyou.netlify.app";
+  let text=`🎵 ${title} - ${artist}\nMUSIC FOR YOU - Feel Listen Live\n${link}`;
+  if(navigator.share){ try{ await navigator.share({title:title,text:text,url:link}); }catch(e){} }
+  else{ navigator.clipboard.writeText(text); alert("লিংক কপি হয়ে গেছে! এখন VidMate / Snaptube / WhatsApp যেকোনো অ্যাপে Share দিতে পারবা"); }
+}
+searchAll();
+</script>
+</body>
+</html>

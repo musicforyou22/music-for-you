@@ -1,0 +1,9 @@
+{
+  "name": "Music For You - Feel Listen Live",
+  "short_name": "Music For You",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0a0a12",
+  "theme_color": "#ff0080",
+  "icons": [{"src": "logo.png","sizes": "512x512","type": "image/png"}]
+}
